@@ -38,7 +38,7 @@ Die Obergrenze des Attributs GnomeAge beträgt 1.000.000 Spielsekunden (278 Spie
 
 ## English
 * forever pregnancy
-* >0 years old at birth
+* older than 0 at birth
 * AI syntax-error from NPC.
 * Guard-House work syntax error
 * transport experience calculation error
