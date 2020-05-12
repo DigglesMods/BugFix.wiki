@@ -1,5 +1,5 @@
-#BugFix
-##Deutsch
+# BugFix
+## Deutsch
 Behebt einige Bugs:
 
 ### GnomeAgeBug
@@ -16,6 +16,18 @@ Die Obergrenze des Attributs GnomeAge beträgt 1.000.000 Spielsekunden (278 Spie
 
 -> Ob es daran lag, kann man nicht sagen, da man das schwer testen kann. Hoffentlich treten nun keine Dauerschwangerschaften mehr auf.
 
+### Falsche Waffenkombinationen
+* In der Datei Data\Scripts\init\fight.tcl ist den Entwicklern ein Fehler bei den Waffenkombinationen passiert:
+* Axt_unq_1 = Smaragdaxt, Schild_unq_1 = Prallab sind eine Kombination
+* Axt_unq_3 = Haudrauf, Schild_unq_2 = Smaragdschild sind eine Kombination
+* Dabei sollten die beiden Kombinationen andersherum sein
+
+-> Behoben in v1.2
+
+### Bücher fliegen nicht
+* Wenn Bücher mit F9 abgelegt werden, fliegen sie manchmal nicht
+
+-> Behoben in v1.2: Es lag daran, dass Bücher, die in Kiepen waren, nicht richtig in die Welt gesetzt wurden.
 
 ### Kleine Schreibfehler im Quellcode
 * KI der Computergegner hatte einen Syntaxfehler
@@ -24,7 +36,7 @@ Die Obergrenze des Attributs GnomeAge beträgt 1.000.000 Spielsekunden (278 Spie
 * es konnte passieren, dass eine Holzkiepe beim Ablegen nicht richtig geleert wurde
 * Zwergenstatistik (F3) hatte einen Schreibfehler und eine Funktion wurde zweimal deklariert 
 
-##English
+## English
 * forever pregnancy
 * >0 years old at birth
 * AI syntax-error from NPC.
@@ -32,3 +44,5 @@ Die Obergrenze des Attributs GnomeAge beträgt 1.000.000 Spielsekunden (278 Spie
 * transport experience calculation error
 * Pannier wrong drain
 * Dwarf statistics, one function was declare twice.
+* wrong weapon combinations
+* Books don't fly when placed with F9
