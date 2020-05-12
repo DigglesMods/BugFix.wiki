@@ -21,13 +21,14 @@ Die Obergrenze des Attributs GnomeAge beträgt 1.000.000 Spielsekunden (278 Spie
 * Axt_unq_1 = Smaragdaxt, Schild_unq_1 = Prallab sind eine Kombination
 * Axt_unq_3 = Haudrauf, Schild_unq_2 = Smaragdschild sind eine Kombination
 * Dabei sollten die beiden Kombinationen andersherum sein
+* https://wiggles.ruka.at/forum/viewtopic.php?f=7&t=296&p=1777
 
--> Behoben in v1.2
+-> Behoben in v1.2 https://github.com/DigglesMods/BugFix/commit/501a71a616d7640611c993d2342cae08c4fb0433
 
 ### Bücher fliegen nicht
 * Wenn Bücher mit F9 abgelegt werden, fliegen sie manchmal nicht
 
--> Behoben in v1.2: Es lag daran, dass Bücher, die in Kiepen waren, nicht richtig in die Welt gesetzt wurden.
+-> Behoben in v1.2: Es lag daran, dass Bücher, die in Kiepen waren, nicht richtig in die Welt gesetzt wurden. https://github.com/DigglesMods/BugFix/commit/7b135f0667be15ba0a26979ec2417e82e1453e5b
 
 ### Kleine Schreibfehler im Quellcode
 * KI der Computergegner hatte einen Syntaxfehler
