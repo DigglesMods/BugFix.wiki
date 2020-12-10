@@ -1,4 +1,17 @@
 # BugFix
+
+## English
+* forever pregnancy
+* older than 0 at birth
+* AI syntax-error from NPC.
+* Guard-House work syntax error
+* transport experience calculation error
+* Pannier wrong drain
+* Dwarf statistics, one function was declare twice.
+* wrong weapon combinations (since v1.2)
+* Books don't fly when placed with F9 (since v1.2)
+* grubs are not detected as available by buildings (for cooking) (since v1.3)
+
 ## Deutsch
 Behebt einige Bugs:
 
@@ -30,20 +43,17 @@ Die Obergrenze des Attributs GnomeAge beträgt 1.000.000 Spielsekunden (278 Spie
 
 -> Behoben in v1.2: Es lag daran, dass Bücher, die in Kiepen waren, nicht richtig in die Welt gesetzt wurden. https://github.com/DigglesMods/BugFix/commit/7b135f0667be15ba0a26979ec2417e82e1453e5b
 
+### Raupen in Farmen
+* Die erste Raupe einer Farm wird "locked" sodass sie nicht für Rezepte zur Verfügung steht
+* Wenn ein Zwerg eine Raupenfarm betritt, verlassen die Raupen manchmal die Farm für einen kurzen Moment
+* Das führt dazu, dass die Farm sie nicht mehr erkennt und ggf. eine neue Raupe "locked"
+* Nach einiger Zeit kann es also sein, dass alle Raupen einer Farm "locked" sind und somit die Farm unbrauchbar ist
+
+-> Behoben in v1.3: Verhalten im Zusammenhang mit Zwergen entfernt, sodass die Raupen immer in der Farm bleiben.
+
 ### Kleine Schreibfehler im Quellcode
 * KI der Computergegner hatte einen Syntaxfehler
 * Wachhaus-Arbeit hatte einen Syntaxfehler
 * Transport-Erfahrung wurde an drei stellen falsch berechnet
 * es konnte passieren, dass eine Holzkiepe beim Ablegen nicht richtig geleert wurde
 * Zwergenstatistik (F3) hatte einen Schreibfehler und eine Funktion wurde zweimal deklariert 
-
-## English
-* forever pregnancy
-* older than 0 at birth
-* AI syntax-error from NPC.
-* Guard-House work syntax error
-* transport experience calculation error
-* Pannier wrong drain
-* Dwarf statistics, one function was declare twice.
-* wrong weapon combinations
-* Books don't fly when placed with F9
