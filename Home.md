@@ -30,10 +30,16 @@ The complete list of changes per version is in the [changelog](https://github.co
 * energy coverage is shown when the gym or hospital is selected (v1.5)
 * hospital got stuck when a patient died during treatment (v1.6)
 * gnomes failed to lay down a produced item when the floor is cluttered with items (v1.6)
+* sick gnomes kept waiting at a hospital that was switched off, packed or removed, or whose healing was disabled;
+  after removing the hospital they got stuck forever. Such savegames are repaired on load (v1.6)
+* a waiting gnome leaving the hospital aborted the treatment of the current patient (v1.6)
+* gnomes dying of old age went to the hospital and occupied it (v1.6)
+* packed buildings could block placing buildings in the floor above a warehouse (v1.6)
 
 ### Animations
 * several hospital animations (sickbed, patient, doctor) (v1.6)
 * some work-time idle animations (brothel bed, packed boxes, nearby production sites) (v1.6)
+* wrong animation state when a gnome leaves the gym (v1.6)
 
 ### Fenris
 * Fenris was not found in his lair in the lava world (v1.5)
@@ -62,8 +68,10 @@ Behebt Bugs des Originalspiels, ohne das Gameplay absichtlich zu verändern.
   Fehler bei 4 Gästen in der Bar, falsches Ziel bei Freizeitaktivitäten, doppelter Stimmungsverlust durch schlechte Schlafqualität
 * **Arbeit und Gebäude:** Syntaxfehler im Wachhaus, Kiepe wird nicht richtig geleert, Raupenfarmen, Sägewerk mit Hamstern,
   Energieabdeckung von Fitnessstudio und Krankenhaus, hängendes Krankenhaus nach dem Tod eines Patienten,
+  Patienten hängen an einem abgeschalteten, eingepackten oder abgerissenen Krankenhaus fest, abgebrochene Behandlungen,
+  sterbende alte Wiggles belegen das Krankenhaus, eingepackte Gebäude blockieren das Bauen über einem Lager,
   produzierte Gegenstände können bei vollem Boden nicht abgelegt werden
-* **Animationen:** Krankenhaus, Bordell-Bett und einige Leerlauf-Animationen bei der Arbeit
+* **Animationen:** Krankenhaus, Bordell-Bett, Verlassen des Fitnessstudios und einige Leerlauf-Animationen bei der Arbeit
 * **Fenris:** wird in seinem Versteck in der Lavawelt nicht gefunden; Konsolenbefehl `fix_fenris`, der Fenris zurück
   auf seinen Thron setzt, falls er schon vor der Installation dieser Mod entfernt wurde
 * **Texte:** Schreibfehler, fehlender Text "transportiert", fehlende Techtree-Texte (Gold, Eisen, Kristall, Barbetrieb),
@@ -119,6 +127,17 @@ sodass eine Wiggle-Dame bei einer Schwangerschaft nicht zweimal gebärt.
   stand zweimal identisch im Code, sodass der Stimmungsverlust doppelt so hoch war.
 
 -> Behoben in v1.6: Die doppelte Berechnung wurde entfernt, der Stimmungsverlust durch schlechte Schlafqualität halbiert sich dadurch.
+
+### Krankenhaus
+* Kranke Wiggles warteten auch dann weiter auf Heilung, wenn das Krankenhaus abgeschaltet oder das Heilen deaktiviert wurde.
+* Wurde das Krankenhaus abgebaut, während ein Wiggle wartete, blieb er für immer stehen (auch nach Speichern und Laden).
+  Ursache war u. a. ein Tippfehler im Originalskript (`sparetime_checkin` statt `sparetime_check_in`).
+* Verließ ein wartender Wiggle das Krankenhaus, brach das die Behandlung des aktuellen Patienten ab.
+  Zusammen mit einem bereits behobenen Fehler heilte der Arzt deshalb oft nur "durch Glück".
+
+-> Behoben in v1.6: Wartende Wiggles verlassen ein Krankenhaus, das abgerissen, eingepackt oder abgeschaltet ist
+oder nicht heilt, und suchen sich eine andere Beschäftigung. Bereits hängende Wiggles in alten Spielständen kommen
+beim Laden wieder frei. Sterbende alte Wiggles gehen nicht mehr ins Krankenhaus.
 
 ### Fenris zurück auf den Thron setzen
 * Fenris wurde manchmal aus seinem Thronsaal entfernt. Die Mod verhindert das seit v1.5, setzt ihn aber nicht zurück,
