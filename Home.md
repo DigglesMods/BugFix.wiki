@@ -34,7 +34,9 @@ The complete list of changes per version is in the [changelog](https://github.co
   after removing the hospital they got stuck forever. Such savegames are repaired on load (v1.6)
 * a waiting gnome leaving the hospital aborted the treatment of the current patient (v1.6)
 * gnomes dying of old age went to the hospital and occupied it (v1.6)
-* packed buildings could block placing buildings in the floor above a warehouse (v1.6)
+* boxes in a warehouse could block placing buildings in the floor above (v1.6, replaced by a better fix in v1.6.1).
+  Boxes that are already affected: build them up and pack them again once. New boxes of buildings can't be built over
+  anymore, like packed ones (v1.6.1)
 
 ### Animations
 * several hospital animations (sickbed, patient, doctor) (v1.6)
@@ -65,11 +67,12 @@ Behebt Bugs des Originalspiels, ohne das Gameplay absichtlich zu verändern.
 * **Wiggles:** Dauerschwangerschaft, Babys bei der Geburt älter als 0 Jahre, falsch berechnete Transport-Erfahrung,
   Essen im Inventar nach der Freizeit, Verwandte werden bei der Partnersuche nicht erkannt (Mutter fehlte)
 * **Freizeit und Stimmung:** hängende Kegelbahn, unbenutzbare Disco, unsichtbare Wiggles nach dem Bordell,
-  Fehler bei 4 Gästen in der Bar, falsches Ziel bei Freizeitaktivitäten, doppelter Stimmungsverlust durch schlechte Schlafqualität
+  Fehler bei 4 Gästen in der Bar, falsches Ziel bei Freizeitaktivitäten, doppelter Stimmungsverlust durch schlechte Schlafqualität,
+  veraltete Reservierungs- und Enttäuschungswerte beim direkten Einchecken
 * **Arbeit und Gebäude:** Syntaxfehler im Wachhaus, Kiepe wird nicht richtig geleert, Raupenfarmen, Sägewerk mit Hamstern,
   Energieabdeckung von Fitnessstudio und Krankenhaus, hängendes Krankenhaus nach dem Tod eines Patienten,
   Patienten hängen an einem abgeschalteten, eingepackten oder abgerissenen Krankenhaus fest, abgebrochene Behandlungen,
-  sterbende alte Wiggles belegen das Krankenhaus, eingepackte Gebäude blockieren das Bauen über einem Lager,
+  sterbende alte Wiggles belegen das Krankenhaus, eingelagerte Kisten blockieren das Bauen über einem Lager,
   produzierte Gegenstände können bei vollem Boden nicht abgelegt werden
 * **Animationen:** Krankenhaus, Bordell-Bett, Verlassen des Fitnessstudios und einige Leerlauf-Animationen bei der Arbeit
 * **Fenris:** wird in seinem Versteck in der Lavawelt nicht gefunden; Konsolenbefehl `fix_fenris`, der Fenris zurück
@@ -138,6 +141,17 @@ sodass eine Wiggle-Dame bei einer Schwangerschaft nicht zweimal gebärt.
 -> Behoben in v1.6: Wartende Wiggles verlassen ein Krankenhaus, das abgerissen, eingepackt oder abgeschaltet ist
 oder nicht heilt, und suchen sich eine andere Beschäftigung. Bereits hängende Wiggles in alten Spielständen kommen
 beim Laden wieder frei. Sterbende alte Wiggles gehen nicht mehr ins Krankenhaus.
+
+### Kisten im Lager
+* Eine eingelagerte Kiste, z. B. eine Industrieküche, die schon einmal aufgebaut war, konnte im obersten Regal eines Lagers
+  das Bauen im Stockwerk darüber verhindern.
+* Ursache: Eine eingepackte Kiste behält das Modell der Baustelle. Es ist nicht sichtbar, aber die Kollision richtet sich danach.
+  Bei hohen Baustellen (z. B. Industrieküche) ragt sie aus dem obersten Regal bis ins Stockwerk darüber.
+
+-> Behoben in v1.6.1: Beim Einpacken bekommt die Kiste das Kistenmodell, neue Kisten ebenso. Neue Kisten von Gebäuden haben
+jetzt wie eingepackte eine Kollision, man kann also nicht mehr auf sie bauen. Bereits betroffene Kisten einmal auf- und wieder
+abbauen. (Der Fix aus v1.6 schaltete stattdessen die Kollision der Kisten aus; dadurch hatten viele Gebäude nach dem Aufbau
+keine Kollision mehr. Er wurde in v1.6.1 ersetzt.)
 
 ### Fenris zurück auf den Thron setzen
 * Fenris wurde manchmal aus seinem Thronsaal entfernt. Die Mod verhindert das seit v1.5, setzt ihn aber nicht zurück,
